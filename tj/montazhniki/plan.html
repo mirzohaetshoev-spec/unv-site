@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Нақшаи объект 2D — барои устоҳо, unv.tj</title>
+<meta name="description" content="Объектро кашед, камераҳоро гузоред, кабел ва дискро ҳисоб кунед. Ройгон, рост дар браузер.">
+<link rel="canonical" href="https://unv.tj/tj/montazhniki/plan.html">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap&subset=cyrillic,cyrillic-ext" rel="stylesheet">
+<link rel="stylesheet" href="plan.css?v=e43e24e3">
+</head>
+<body>
+<header class="top">
+  <a class="ib" href="./" aria-label="Ҳамаи ҳисобҳо"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+  <a class="lg" href="../index.html" aria-label="unv.tj, асосӣ"><img src="../../assets/logo-unv.png" alt="UNV" width="47" height="24"></a>
+  <h1><button id="title" type="button" aria-label="Номи нақшаро иваз кардан"></button></h1>
+  <a class="pill" href="./"><i><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.3 5.3L3.5 17.5a2.1 2.1 0 0 0 3 3l5.9-5.9a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.6-.4-.4-2.6z"/></svg></i>Барои устоҳо</a>
+  <button id="stat" type="button" aria-label="Рӯйхати таҷҳизот"></button>
+</header>
+<nav class="acts" id="acts" aria-label="Амалҳо"></nav>
+<nav class="tools" id="tools" aria-label="Тугмаҳои нақша"></nav>
+<main id="stage">
+  <canvas id="cv" tabindex="0" aria-label="Нақшаи объект"></canvas>
+  <div id="hint" role="status"></div>
+  <div class="zoom"><button type="button" id="zin" aria-label="Наздик кардан">+</button><button type="button" id="zout" aria-label="Дур кардан">−</button><button type="button" id="zfit" aria-label="Тамоми нақшаро нишон додан"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+  <section id="panel" hidden aria-label="Хусусиятҳо"></section>
+</main>
+<aside id="side" aria-label="Кабел"></aside>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<input id="fimg" type="file" accept="image/*" hidden>
+<input id="fplan" type="file" accept=".json,application/json" hidden>
+<noscript>Барои нақша JavaScript бояд фаъол бошад.</noscript>
+<script src="poe-data.js?v=e43e24e3"></script>
+<script src="plan-core.js?v=e43e24e3"></script>
+<script src="picker.js?v=e43e24e3"></script>
+<script src="plan.js?v=e43e24e3"></script>
+</body>
+</html>
