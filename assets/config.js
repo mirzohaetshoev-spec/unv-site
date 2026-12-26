@@ -3,5 +3,6 @@ window.UNV_CONFIG = {
   showPrices: true,
   festive: true,
   chatUrl: "https://unv-bot-production.up.railway.app",
-  cabUrl: "https://unv-cabinet-production.up.railway.app"
+  cabUrl: "https://unv-cabinet-production.up.railway.app",
+  buy: true
 };
