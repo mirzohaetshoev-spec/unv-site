@@ -28,7 +28,12 @@ def channel_id():
     return m.group(1)
 
 ns = {'a': 'http://www.w3.org/2005/Atom', 'yt': 'http://www.youtube.com/xml/schemas/2015', 'media': 'http://search.yahoo.com/mrss/'}
-feed = ET.fromstring(get(f'https://www.youtube.com/feeds/videos.xml?channel_id={channel_id()}'))
+try:
+    feed = ET.fromstring(get(f'https://www.youtube.com/feeds/videos.xml?channel_id={channel_id()}'))
+except urllib.error.HTTPError as e:
+    # YouTube временно недоступен даже после повторов: список роликов не трогаем, следующий запуск через 3 часа
+    if e.code in (429, 500, 502, 503, 504): print('YouTube недоступен, пропуск', e.code); raise SystemExit(0)
+    raise
 old = json.load(open(OUT)) if os.path.exists(OUT) else []
 by = {v['id']: v for v in old}
 full = {}  # полное описание: «unv.tj» часто стоит в конце, дальше 400 знаков
